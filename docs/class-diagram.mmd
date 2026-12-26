@@ -1,0 +1,54 @@
+
+classDiagram
+    class Person {
+        <<abstract>>
+        -string fullName
+        -string phone
+        +getRole()*
+    }
+
+    Person <|-- Student
+    Person <|-- Employee
+
+    class Document {
+        <<abstract>>
+        +getType()*
+        +describe()*
+        +isValid(Student)*
+        +clone()*
+    }
+
+    Document <|-- NationalCard
+    Document <|-- Diploma
+
+    class UniversityError {
+        <<base>>
+    }
+
+    UniversityError <|-- InvalidInputError
+    UniversityError <|-- NotFoundError
+    UniversityError <|-- OperationError
+
+    class Student {
+        -Document* docs[2]
+        +setNationalCard()
+        +setDiploma()
+        +documentsAreValid()
+    }
+
+    class UniversitySystem {
+        -Student** students
+        -int capacity
+        +addStudent()
+        +confirmStudent()
+    }
+
+    class Dormitory {
+        -Student* residents
+        +allocate()
+        +addToWaitlist()
+    }
+
+    Student *-- Document : owns documents
+    UniversitySystem o-- Student : manages
+    Dormitory o-- Student : allocates

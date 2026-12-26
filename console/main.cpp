@@ -2,8 +2,8 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
-#include "UniversityError.h"
-#include "UniversitySystem.h"
+#include "../core/UniversityError.h"
+#include "../core/UniversitySystem.h"
 
 namespace {
 
